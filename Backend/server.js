@@ -41,14 +41,43 @@ const MONGO_URI = process.env.MONGO_URI;
 
 console.log('[SERVER START] MONGO_URI value:', JSON.stringify(MONGO_URI));
 
-mongoose.connect(MONGO_URI)
-  .then(() => {
+let mongoServer;
+
+const connectDatabase = async () => {
+  if (MONGO_URI) {
+    await mongoose.connect(MONGO_URI);
+    return null;
+  }
+
+  const { MongoMemoryServer } = require('mongodb-memory-server');
+  mongoServer = await MongoMemoryServer.create();
+  await mongoose.connect(mongoServer.getUri());
+  console.log('Using in-memory MongoDB server for local development');
+  return mongoServer;
+};
+
+const startServer = async () => {
+  try {
+    await connectDatabase();
     console.log('MongoDB connected successfully');
     app.listen(PORT, () => {
       console.log(`Server is running on port ${PORT}`);
     });
-  })
-  .catch(err => {
+  } catch (err) {
     console.error('Database connection error:', err.message);
     process.exit(1);
-  });
+  }
+};
+
+startServer();
+
+process.on('SIGINT', async () => {
+  try {
+    await mongoose.disconnect();
+    if (mongoServer) {
+      await mongoServer.stop();
+    }
+  } finally {
+    process.exit(0);
+  }
+});

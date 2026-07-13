@@ -4,7 +4,8 @@ const Student = require('../models/Student');
 
 // Generate JWT token
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '30d' });
+  const secret = process.env.JWT_SECRET || 'dev-secret-key';
+  return jwt.sign({ id }, secret, { expiresIn: '30d' });
 };
 
 // @desc    Register a new admin/teacher user
