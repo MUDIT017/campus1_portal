@@ -1,0 +1,11 @@
+# Frontend
+Compass/node_modules
+Compass/.env
+
+# Backend
+Backend/node_modules
+Backend/.env
+
+# Logs
+*.log
+
