@@ -5,7 +5,7 @@ import Login from './pages/Login';
 import TeacherDashboard from './components/TeacherDashboard';
 import StudentDashboard from './components/StudentDashboard';
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://backend-management-81xn.onrender.com/api';
 
 
 export default function App() {
